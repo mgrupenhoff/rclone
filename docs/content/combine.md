@@ -166,6 +166,34 @@ Properties:
 
 Here are the Advanced options specific to combine (Combine several remotes into one).
 
+#### --combine-allow-unavailable
+
+Keep working when some upstreams can't be created.
+
+Normally the combine remote fails if any upstream can't be created,
+for example because its remote isn't in the config file, its server
+can't be reached or its login has expired.
+
+If this is set, the other upstreams can still be used. The directory
+of an upstream that couldn't be created is still listed, but anything
+inside it returns the error, and about leaves it out of the totals.
+Each rclone command tries the upstream again when it starts, but a
+running mount, serve or rcd keeps it unavailable until it is
+restarted (or, for rcd, until fscache/clear is called). The combine
+remote fails if no upstream can be created.
+
+When syncing from a combine remote with this set, use the default
+--delete-after and don't use --ignore-errors. With --delete-before,
+--delete-during or --ignore-errors, a directory that can't be listed
+on the source can have its files deleted on the destination.
+
+Properties:
+
+- Config:      allow_unavailable
+- Env Var:     RCLONE_COMBINE_ALLOW_UNAVAILABLE
+- Type:        bool
+- Default:     false
+
 #### --combine-description
 
 Description of the remote.
